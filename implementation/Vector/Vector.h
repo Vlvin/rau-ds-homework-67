@@ -58,9 +58,10 @@ public:
 
   /// 6. push_back(const T& value) - добавить в конец
   void push_back(const T &value) {
+    T val = value;
     if (_size == _capacity)
       _resize_capacity(_capacity * 2);
-    _data[_size] = value;
+    _data[_size] = std::move( val );
     _size++;
   }
 

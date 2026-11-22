@@ -16,7 +16,9 @@ private:
       _capacity *= 2;
     T *data = new T[_capacity];
     for (int i = 0; i < _size; i++)
-      _data[i] = std::move(_data[i]);
+      data[i] = std::move(_data[i]);
+    delete[] _data;
+    _data = data;
   }
 
   static constexpr size_t DEF_SIZE = 8;

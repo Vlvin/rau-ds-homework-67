@@ -23,25 +23,61 @@ void test_insert() {
     
     bst.insert(50);
     assert(bst.size() == 1);
-    assert(bst.find(50));
+    assert(bst.find(50) == true);
     
     bst.insert(30);
     bst.insert(70);
     bst.insert(20);
     bst.insert(40);
     assert(bst.size() == 5);
-    assert(bst.find(30));
-    assert(bst.find(70));
+    assert(bst.find(30) == true);
+    assert(bst.find(70) == true);
     
     std::cout << "test_insert passed" << std::endl;
 }
 
-// void test_remove() { ... }
-// void test_find() { ... }
+void test_remove() {
+
+    BinarySearchTree<int> bst;
+    
+    bst.insert(50);
+    bst.insert(30);
+    bst.insert(70);
+    bst.insert(20);
+    bst.insert(40);
+
+    bst.remove(40);
+    assert(bst.find(40) == false);
+    bst.remove(30);
+    assert(bst.find(30) == false);
+
+    std::cout << "test_remove passed" << std::endl;
+}
+void test_find() { 
+    BinarySearchTree<int> bst;
+    
+    bst.insert(50);
+    bst.insert(70);
+    bst.insert(20);
+    bst.insert(40);
+
+    assert(bst.find(30) == false);
+    assert(bst.find(35) == false);
+    assert(bst.find(67) == false);
+    assert(bst.find(50) == true);
+    assert(bst.find(70) == true);
+    assert(bst.find(20) == true);
+
+    std::cout << "test_find passed" << std::endl;
+}
+
 
 int main() {
     std::cout << "Running BinarySearchTree tests" << std::endl;
     test_insert();
+    test_remove();
+    test_find();
+    // okay, mn'e l'en' ostal'nie testi
     std::cout << "All tests passed" << std::endl;
     return 0;
 }
