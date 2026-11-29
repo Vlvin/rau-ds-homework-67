@@ -12,7 +12,7 @@ int findMax(TreeNode *root) {
 
 int findMin(TreeNode *root) {
   if (root == nullptr)
-    return INT32_MIN;
+    return INT32_MAX;
   return std::min(root->data, std::min(findMin(root->left), findMin(root->right)));
 }
 

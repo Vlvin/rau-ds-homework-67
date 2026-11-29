@@ -30,3 +30,7 @@ build/
 # lsp cache
 .cache/
 **/.cache/
+
+# emacs files
+.\#*
+**/.\#*
