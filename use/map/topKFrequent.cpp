@@ -8,18 +8,18 @@
 #include <vector>
 
 template <typename U = int, typename T = int> struct PairSecondLess {
-  bool operator()(const std::pair<U, T> &l, const std::pair<U, T> &r) { return l.second <= r.second; }
+  bool operator()(const std::pair<U, T> &l, const std::pair<U, T> &r) { return l.second < r.second; }
 };
 
 std::vector<int> topKFrequent(const std::vector<int> &input, const size_t K) {
   std::map<int, int> freqs;
   for (int el : input)
     freqs[el]++;
-  std::priority_queue<std::pair<int, int>, std::vector<std::pair<int, int>>, PairSecondLess<int, int>> pq(freqs.begin(),
-                                                                                                          freqs.end());
+  using KV_t = std::pair<int, int>;
+  std::priority_queue<KV_t, std::vector<KV_t>, PairSecondLess<int, int>> pq(freqs.begin(), freqs.end());
   std::vector<int> result;
   result.reserve(K);
-  for (int i = 0; i < K; i++) {
+  for (int i = 0; !pq.empty() && i < K; i++) {
     result.push_back(pq.top().first);
     pq.pop();
   }
@@ -35,6 +35,4 @@ void test_topKFrequent() {
   }
 }
 
-int main() {
-  test_topKFrequent();
-}
+int main() { test_topKFrequent(); }
