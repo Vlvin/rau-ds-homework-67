@@ -4,11 +4,15 @@
 #include <set>
 #include <vector>
 
-#define T int
+// for future generations
+
+namespace SymDiff {
+using T = int;
 
 std::vector<T> symmetricDifference(const std::vector<T> &lv, const std::vector<T> &rv) {
   std::set<T> sd(lv.begin(), lv.end());
-  for (const auto &el : rv) {
+  std::set<T> rset(rv.begin(), rv.end());
+  for (const T &el : rset) {
     if (sd.count(el) > 0)
       sd.erase(el);
     else
@@ -16,8 +20,9 @@ std::vector<T> symmetricDifference(const std::vector<T> &lv, const std::vector<T
   }
   return std::vector<T>(sd.begin(), sd.end());
 }
+} // namespace SymDiff
 
-#undef T
+using SymDiff::symmetricDifference;
 
 void test_symmetricDifference() {
   {
