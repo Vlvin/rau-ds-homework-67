@@ -85,6 +85,10 @@ public:
 
   void clear() { return heap.clear(); }
 
+  const std::vector<T> data() const {
+    return heap;
+  }
+
   // Дополнительный метод
   static bool isHeap(const std::vector<T> &data) { return _isHeap(data, 0); }
 
