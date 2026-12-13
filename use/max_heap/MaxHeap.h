@@ -90,17 +90,21 @@ public:
 
 private:
   static bool _isHeap(const std::vector<T> &data, size_t begin) {
-    if (begin >= data.size()) {
-      return true;
+    if (begin >= data.size()) { // if node is out of bound of heap
+      return true; // this node is a valid heap then
     }
 
-    bool layer_ok = true;
+    bool layer_ok = true; // by default node is fine
+
     size_t left = leftChild(begin);
     size_t right = rightChild(begin);
-    if (2 * begin < data.size())
-      layer_ok |= data[begin] < data[left];
-    if (2 * begin + 1 < data.size())
-      layer_ok |= data[begin] < data[right];
-    return layer_ok && _isHeap(data, left) && _isHeap(data, right);
+
+    if (left < data.size()) // if left child is in bounds of heap
+      layer_ok = layer_ok && data[begin] >= data[left]; // layer is fine if child is smaller than parent
+
+    if (right < data.size()) // if right child is in bounds of heap
+      layer_ok = layer_ok && data[begin] >= data[right]; // layer is fine if child is smaller than parent
+
+    return layer_ok && _isHeap(data, left) && _isHeap(data, right); // if our node is fine and children are fine then heap is fine
   }
 };
